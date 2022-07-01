@@ -33,7 +33,7 @@ For example, coordinate (57.64911, 10.40744) geohashes to `u4pruydqqvj`.
 
 Not only are geohashes a little easier to read and share than numeric latitude and longitude, they also have the nice property that geohashes with similar prefixes are roughly spatially close to one another. ([See wikipedia for more info.](https://en.wikipedia.org/wiki/Geohash))
 
-SimpleLatLng provides a geohash implementation that works with the LatLng class. Class Geohasher will produce hashes of a length corresponding to the configured precision of the library (by default, 12 characters). ~~It will decode hashes of any length, but will drop any excess precision.~~ (**WARNING**: There is a [known bug](https://github.com/JavadocMD/simplelatlng/issues/16) decoding long and empty inputs.)
+SimpleLatLng provides a geohash implementation that works with the LatLng class. Class Geohasher will produce hashes with a length of 12 characters, which corresponds with the default precision of the library. ~~It will decode hashes of any length, but will drop any excess precision.~~ (**WARNING**: There is a [known bug](https://github.com/JavadocMD/simplelatlng/issues/16) decoding long and empty inputs.)
 
 ```java
 Geohasher.hash(new LatLng(44.869797, 6.599944)); // spuxq0mctb6u
