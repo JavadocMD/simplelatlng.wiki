@@ -1,7 +1,7 @@
 **SimpleLatLng** is a Java implementation of common latitude and longitude calculations. It is aimed at being quick to learn and easy to use for basic geo-spatial needs. You shouldn't need to write, test, and debug your own geo-spatial tools when this is a fairly common need in many applications. We have purposefully left out some bells and whistles to keep things streamlined so that you can include this in your project and get on with the work you'd rather be doing.
 
 ## Getting Started
-**SimpleLatLng** is written and compiled to Java 6. After you have included the library jar in your project or added it as a dependency in your build tool of choice, you can create a point in latitude and longitude as follows:
+**SimpleLatLng** is written and compiled to Java 6 (prior to v1.4.0; as of v1.4.0 the target is Java 8). After you have included the library jar in your project or added it as a dependency in your build tool of choice, you can create a point in latitude and longitude as follows:
 
 ```
 LatLng point = new LatLng(33.123123, -127.123123);
