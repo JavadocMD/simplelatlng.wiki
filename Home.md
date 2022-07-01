@@ -3,7 +3,7 @@
 ## Getting Started
 **SimpleLatLng** is written and compiled to Java 6 (prior to v1.4.0; as of v1.4.0 the target is Java 8). After you have included the library jar in your project or added it as a dependency in your build tool of choice, you can create a point in latitude and longitude as follows:
 
-```
+```java
 LatLng point = new LatLng(33.123123, -127.123123);
 ```
 
@@ -17,10 +17,28 @@ When a `LatLng` point is constructed, its latitude and longitude will be normali
 
 To calculate the distance between two points, use the static methods in `LatLngTool`.
 
-```
+```java
 LatLng point1 = new LatLng(33.123123, -127.123123);
 LatLng point2 = new LatLng(33.321321, -127.321321);
 double distanceInMiles = LatLngTool.distance(point1, point2, LengthUnit.MILE);
 ```
 
 All supported units of length are contained by the enum `LengthUnit`. We will add supported units if there is call for them.
+
+### Geohashes
+
+A geohash is a way to encode a coordinate into a concise string of alphanumeric characters.
+
+For example, coordinate (57.64911, 10.40744) geohashes to `u4pruydqqvj`.
+
+Not only are geohashes a little easier to read and share than numeric latitude and longitude, they also have the nice property that geohashes with similar prefixes are roughly spatially close to one another. ([See wikipedia for more info.](https://en.wikipedia.org/wiki/Geohash))
+
+SimpleLatLng provides a geohash implementation that works with the LatLng class. Class Geohasher will produce hashes of a length corresponding to the configured precision of the library (by default, 12 characters). ~~It will decode hashes of any length, but will drop any excess precision.~~ (**WARNING**: There is a [known bug](https://github.com/JavadocMD/simplelatlng/issues/16) decoding long and empty inputs.)
+
+```java
+Geohasher.hash(new LatLng(44.869797, 6.599944)); // spuxq0mctb6u
+
+Geohasher.decode("spuxq0mctb6u"); // LatLng(44.869797, 6.599944)
+Geohasher.decode("spuxq0mc");     // LatLng(44.869795, 6.599865)
+Geohasher.decode("spux");         // LatLng(44.912109, 6.503906)
+```
